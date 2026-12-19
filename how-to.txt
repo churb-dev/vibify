@@ -1,0 +1,48 @@
+VIBIFY FOR SPOTIFY 3.0 (Windows)
+
+Makes your own sections inside a Spotify playlist, like punk, rock and joke,
+and plays just the ones you tick. It used to be called Dividers.
+
+INSTALL
+1. Double-click "Install Vibify". Don't run it as administrator.
+2. Windows may warn you, because the file came from the internet and isn't
+   signed. Only carry on if you trust whoever sent it to you. You can open it
+   in Notepad first to see everything it does.
+3. Read what it's going to do, then type y and press Enter.
+4. Open a playlist and look for the Vibify bar at the bottom.
+
+USE IT
+1. Press "Make sections" and type a name for each, pressing Enter after each.
+2. Tick songs, as many as you like, then press the section they go in.
+   Shift-click ticks a whole run. You can also select songs in Spotify itself,
+   right-click and choose "Sections".
+3. Tick the circle on each section you want to hear, like punk and rock, then
+   press the green play button. Anything not ticked is left out.
+   Press a section itself to play only that one.
+
+IF YOU ALREADY HAVE SPOTIFY ADD-ONS OR A THEME
+Vibify runs next to them. If the bar doesn't show up, run "Install Vibify"
+again, press Enter to update, then type O instead of y. That turns your other
+add-ons and theme off. Removing Vibify turns them back on.
+
+GOOD TO KNOW
+- It uses Spicetify (https://spicetify.app), a free tool that changes the
+  Spotify app. Spotify doesn't officially allow that, so it's your choice.
+- If you have Spotify from the Microsoft Store, it gets replaced with the
+  normal version. You sign in again and re-download offline songs. Your
+  playlists are safe.
+- Installing deletes older versions of Vibify and Dividers, including old copies of this
+  download in your Downloads folder and on your desktop. Those go to the
+  Recycle Bin.
+- A new Spotify update can make the bar disappear. Run this again.
+- Sections are saved as normal playlists in your own Spotify, and Vibify asks
+  Spotify to keep them private. Your original playlist isn't changed.
+
+IF IT DOESN'T WORK
+If installing fails, it makes a file called "Vibify problem.txt" next to the
+installer. Send that to whoever gave you Vibify.
+
+REMOVE
+Run "Install Vibify" again, type R and press Enter.
+
+Vibify isn't made by Spotify.

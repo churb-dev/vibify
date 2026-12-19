@@ -1,0 +1,15 @@
+{
+  "name": "vibify",
+  "version": "3.0.0",
+  "private": true,
+  "description": "Make your own sections inside a Spotify playlist and play the ones you want",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test test/inside.test.mjs",
+    "test:browser": "node build.mjs && node test/browser.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.1"
+  }
+}

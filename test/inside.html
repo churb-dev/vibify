@@ -1,0 +1,18 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Vibify inside a pretend Spotify</title>
+<style>body{margin:0;background:#000;color:#fff;font:14px/1.5 system-ui;height:100vh;display:grid;grid-template:"side view" 1fr "bar bar" 76px / 220px 1fr;gap:8px;padding:8px;box-sizing:border-box;overflow:hidden}.side,.Root__main-view{background:#121212;border-radius:8px;padding:16px;overflow:auto}.side{grid-area:side;color:#b3b3b3}.Root__main-view{grid-area:view;background:linear-gradient(#3d4a63,#121212 320px)}.bar{grid-area:bar;display:flex;align-items:center;padding:0 12px;color:#b3b3b3}h1{font-size:56px;margin:40px 0 20px;letter-spacing:-.03em}.t{display:flex;gap:16px;padding:8px;border-radius:4px}.t:hover{background:#ffffff1a}.t b{width:280px;font-weight:500}</style></head>
+<body><div class="side" id="side"></div><div class="Root__main-view" id="view"></div><div class="bar" id="bar">Nothing playing</div>
+<script type="module">
+import { fakeSpicetify } from '/test/fake-inside.js';
+const fake = window.fake = fakeSpicetify(), S = window.Spicetify = fake.S, $ = (id) => document.getElementById(id);
+S.showNotification = (m) => { (S.notes ??= []).push(m); $('bar').textContent = m; };
+const draw = () => {
+  if (!S.Platform.History.location.pathname.startsWith('/playlist/')) return $('view').replaceChildren('Another page');
+  const p = fake.find('spotify:playlist:' + S.Platform.History.location.pathname.split('/')[2]), line = (i) => i.type === 'folder' ? '\u25BE ' + i.name + '\n' + i.items.map((x) => '    ' + x.name).join('\n') : i.name;
+  $('view').replaceChildren(Object.assign(document.createElement('h1'), { textContent: p.name }), ...p.rows.map((r) => { const e = document.createElement('div'); e.className = 't'; e.append(Object.assign(document.createElement('b'), { textContent: r.name }), r.artists[0].name); e.oncontextmenu = (x) => { x.preventDefault(); S.menu[0].onClick([r.uri]); }; return e; }));
+  $('side').style.whiteSpace = 'pre-wrap'; $('side').textContent = 'Your library\n\n' + fake.root.items.map(line).join('\n');
+};
+const now = () => { if (S.Player.origin._state.item) $('bar').textContent = `Playing ${S.Player.origin._state.item.name} from ${fake.find(S.Player.origin._state.context.uri).name}, shuffle ${S.Player.origin._state.shuffle ? 'on' : 'off'}`; };
+setInterval(() => { try { now(); } catch { /* that playlist was deleted */ } }, 100); setInterval(draw, 1500); S.Platform.History.listen(draw); draw(); window.redraw = draw;
+window.practiceBefore?.(S);
+await import('/dist/vibify.js');
+</script></body></html>
