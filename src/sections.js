@@ -13,6 +13,8 @@ const describe = (main, s) => `Part of ${main.name}. Made with Vibify (vibify-${
 const fullName = (main, name) => `${name} \u00B7 ${main.name}`;
 // Everything after the last dot is the main playlist's name, even if that has been renamed since.
 const shortName = (name) => { const dot = name.lastIndexOf(' \u00B7 '); return dot > 0 ? name.slice(0, dot) : name; };
+/** Spotify lists pictures from big to small. The one before the smallest looks sharp without being heavy. */
+const medium = (list) => (list?.at(-2) ?? list?.at(-1))?.url;
 const chunks = (list, n = 100) => Array.from({ length: Math.ceil(list.length / n) }, (_, i) => list.slice(i * n, i * n + n));
 
 export class Library {
@@ -31,7 +33,7 @@ export class Library {
     this.me ??= await this.api('GET', '/me');
     const all = (await this.pages('/me/playlists', 50)).filter(Boolean);
     const list = all.map((p) => ({
-      id: p.id, name: p.name || 'Untitled', uri: p.uri, image: p.images?.at(-1)?.url, count: (p.items ?? p.tracks)?.total ?? 0,
+      id: p.id, name: p.name || 'Untitled', uri: p.uri, image: medium(p.images), count: (p.items ?? p.tracks)?.total ?? 0,
       mine: p.owner?.id === this.me.id, open: p.owner?.id === this.me.id || p.collaborative, tag: p.owner?.id === this.me.id ? readTag(p.description) : null,
     }));
     this.all = list;
@@ -46,7 +48,7 @@ export class Library {
       seen.add(t.uri);
       songs.push({
         uri: t.uri, name: t.name, artists: t.artists ?? [], by: t.artists?.map((a) => a.name).join(', ') || t.show?.name || '', album: t.album?.name ?? '',
-        image: (t.album?.images ?? t.images)?.at(-1)?.url, ms: t.duration_ms ?? 0, local: !!row.is_local || t.uri.startsWith('spotify:local:'),
+        image: medium(t.album?.images ?? t.images), ms: t.duration_ms ?? 0, local: !!row.is_local || t.uri.startsWith('spotify:local:'),
       });
     }
     return songs;

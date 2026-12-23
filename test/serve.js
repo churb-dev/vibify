@@ -5,7 +5,7 @@ import { extname, join, normalize } from 'node:path';
 
 const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.png': 'image/png', '.webmanifest': 'application/manifest+json' };
 createServer(async (req, res) => {
-  const path = normalize(decodeURIComponent(new URL(req.url, 'http://x').pathname)).replace(/^[\\/]+/, '') || 'test/inside.html';
+  const path = normalize(decodeURIComponent(new URL(req.url, 'http://x').pathname).replace(/\/$/, (_, at) => (at ? '/index.html' : '/'))).replace(/^[\\/]+/, '') || 'test/inside.html';
   const type = types[extname(path)];
   try {
     if (!type || path.includes('..')) throw new Error('no');

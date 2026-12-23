@@ -6,8 +6,9 @@
   "type": "module",
   "scripts": {
     "build": "node build.mjs",
-    "test": "node --test test/inside.test.mjs",
-    "test:browser": "node build.mjs && node test/browser.mjs"
+    "test": "node --test test/inside.test.mjs test/signin.test.mjs",
+    "test:browser": "node build.mjs && node test/browser.mjs",
+    "test:phone": "node test/phone.mjs"
   },
   "devDependencies": {
     "@playwright/test": "1.66.1"
