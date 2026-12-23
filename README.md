@@ -25,9 +25,9 @@ Run it again to update, or type `R` to remove it.
 
 ## On a phone
 
-Spotify's phone app can't take add-ons, so on a Samsung or other Android phone Vibify is its own small app that tells Spotify what to play. It's in [`phone/`](phone) and shows the same sections as your PC, because every section is a playlist in your own Spotify.
+Spotify's phone app can't take add-ons, so on a Samsung or other Android phone Vibify is its own small app that tells Spotify what to play. Open **https://churb-dev.github.io/vibify/phone/** on the phone and put it on your home screen. It shows the same sections as your PC, because every section is a playlist in your own Spotify.
 
-- It's a web page you put on your home screen. It needs hosting on HTTPS, such as GitHub Pages, and a Client ID from the [Spotify developer dashboard](https://developer.spotify.com/dashboard) in `phone/config.js`. The Client ID isn't a secret.
+- Only the demo works until it's connected to Spotify, which takes a Client ID from the [Spotify developer dashboard](https://developer.spotify.com/dashboard). To run your own copy, put the files on any HTTPS host and your Client ID in `phone/config.js`. It isn't a secret.
 - Spotify requires the Client ID's owner to have Premium, and lets them add up to five people.
 - Starting music from Vibify needs Premium. Without it, Vibify opens the right songs in Spotify and you press play there.
 - Press and hold a song, then slide, to tick a whole run.
